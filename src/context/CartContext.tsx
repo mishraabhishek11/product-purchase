@@ -23,8 +23,6 @@ export function CartContextProvider({
   });
 
   function addItemToCart(id: string) {
-    console.log(id);
-
     setShoppingCart((prevShoppingCart) => {
       const updatedItems = [...prevShoppingCart.items];
 
