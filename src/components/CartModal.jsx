@@ -2,7 +2,7 @@ import { forwardRef, useImperativeHandle, useRef } from "react";
 import { createPortal } from "react-dom";
 import Cart from "./Cart";
 
-const CartModal = forwardRef(function Modal({ title, actions }, ref) {
+export default function Modal({ title, actions, ref }) {
   const dialog = useRef();
 
   useImperativeHandle(ref, () => {
@@ -23,6 +23,4 @@ const CartModal = forwardRef(function Modal({ title, actions }, ref) {
     </dialog>,
     document.getElementById("modal"),
   );
-});
-
-export default CartModal;
+}

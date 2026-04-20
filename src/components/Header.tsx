@@ -1,14 +1,14 @@
 import { useRef } from "react";
 
 import CartModal from "./CartModal.jsx";
-import { useCartDetail } from "../context/CartContext";
+import { useCartDetail } from "../context/CartContext.js";
 
 export default function Header() {
-  const modal = useRef();
+  const modal = useRef<{ open: () => void }>();
   const { items } = useCartDetail();
 
   function handleOpenCartClick() {
-    modal.current.open();
+    modal?.current?.open();
   }
 
   let modalActions = <button>Close</button>;
